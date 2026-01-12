@@ -1,30 +1,30 @@
 // 1. Display Student Info
 // Given an array of student objects, display each student’s name and marks in a table
-// using DOM.
-const table = document.querySelector(".table");
+/// using DOM.
+// const table = document.querySelector(".table");
 
-const students = [
-  { name: "Adeel Khan", marks: 1000 },
-  { name: "Muzammil", marks: 1010 },
-  { name: "Ahmed Jan", marks: 1008 },
-  { name: "Muasavir", marks: 1030 }
-];
+// const students = [
+//   { name: "Adeel Khan", marks: 1000 },
+//   { name: "Muzammil", marks: 1010 },
+//   { name: "Ahmed Jan", marks: 1008 },
+//   { name: "Muasavir", marks: 1030 }
+// ];
 
-table.innerHTML = `
-  <tr>
-    <th>Name</th>
-    <th>Marks</th>
-  </tr>
-`;
+// table.innerHTML = `
+//   <tr>
+//     <th>Name</th>
+//     <th>Marks</th>
+//   </tr>
+// `;
 
-for (let i = 0; i < students.length; i++) {
-  table.innerHTML += `
-    <tr>
-      <td>${students[i].name}</td>
-      <td>${students[i].marks}</td>
-    </tr>
-  `;
-}
+// for (let i = 0; i < students.length; i++) {
+//   table.innerHTML += `
+//     <tr>
+//       <td>${students[i].name}</td>
+//       <td>${students[i].marks}</td>
+//     </tr>
+//   `;
+// }
 
 
 
@@ -34,6 +34,26 @@ for (let i = 0; i < students.length; i++) {
 
 // 2. Find Top Scorer
 // From a list of student objects with names and scores, find and display the top scorer.
+
+const students = [
+  { name: "Adeel", score: 85 },
+  { name: "Muzammil", score: 92 },
+  { name: "Ahmed", score: 88 },
+  { name: "Ali", score: 90 }
+];
+
+let topScorer = students[0];
+
+for (let i = 1; i < students.length; i++) {
+  if (students[i].score > topScorer.score) {
+    topScorer = students[i];
+  }
+}
+
+document.querySelector("#result").innerText =
+  `Top Scorer: ${topScorer.name} with ${topScorer.score} marks`;
+
+
 // 3. Filter Products by Price Range
 // Create a function that takes a min and max price and filters an array of product objects
 // accordingly.
